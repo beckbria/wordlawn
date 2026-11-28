@@ -21,6 +21,10 @@ bazel build //:linux-release //:windows-release-zip //:windows-release
 
 # Or build and copy all versioned release artifacts into ./release/
 ./generate_release.sh
+
+# Manually invoked dictionary generators (tagged manual in Bazel)
+bazel run //tools/wikipedia   # or ./tools/wikipedia/generate.sh
+bazel run //tools/wordnet     # or ./tools/wordnet/generate.sh
 ```
 
 ## Standalone Go & Server Mode Builds

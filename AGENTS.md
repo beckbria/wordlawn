@@ -59,6 +59,8 @@ Wordlawn is a high-speed relational wordplay, crossword, cryptic, anagram, and m
 | `pkg/search/` | Indexed 1-slot search, A\* `$phrase(...)` splicer, physical multi-slot joins, side-constraint evaluation, and joint-frequency ranking |
 | `pkg/lookup/` | Sanitized RTF/plain-text-to-HTML definition renderer and validated `{entry}` web lookup URL builder |
 | `pkg/profile/` | Portable TOML config (`config.toml`), SemVer migrations (`migrate.go`), dictionary discovery, and canonical `profile.Version` |
+| `tools/wikipedia/` | Manually invoked Wikimedia dump `.wld` generator (`manual` Bazel binary; full `pages-articles` corpus/wikilink frequencies or `pagetitles` mode, Wikimedia ToU compliant) |
+| `tools/wordnet/` | Manually invoked Open English WordNet LMF XML `.wld` generator (`manual` Bazel binary; embeds synset definitions and optional `--freq` overlay) |
 
 ---
 
