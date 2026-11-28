@@ -1,0 +1,27 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "match",
+    srcs = [
+        "anagram.go",
+        "env.go",
+        "transforms.go",
+        "vm.go",
+    ],
+    importpath = "wordlawn/pkg/match",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//pkg/alphabet",
+        "//pkg/syntax",
+    ],
+)
+
+go_test(
+    name = "match_test",
+    srcs = ["match_test.go"],
+    embed = [":match"],
+    deps = [
+        "//pkg/alphabet",
+        "//pkg/syntax",
+    ],
+)
