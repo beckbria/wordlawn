@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+:root,
+:root[data-theme="dark"] {
+  --wl-bg: #0b1120;
+  --wl-surface: #111827;
+  --wl-surface-alt: #1e293b;
+  --wl-border: #475569;
+  --wl-border-subtle: #334155;
+  --wl-text: #f1f5f9;
+  --wl-text-muted: #94a3b8;
+  --wl-accent: #38bdf8;
+  --wl-accent-fg: #082f49;
+  --wl-badge-bg: #1e3a5f;
+  --wl-badge-text: #bae6fd;
+  --wl-danger: #f87171;
+  --wl-success: #4ade80;
+  --wl-font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --wl-font-pattern: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --wl-font-result: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --wl-font-def: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --wl-font-size: 14px;
+}
+
+:root[data-theme="light"] {
+  --wl-bg: #f8fafc;
+  --wl-surface: #ffffff;
+  --wl-surface-alt: #f1f5f9;
+  --wl-border: #64748b;
+  --wl-border-subtle: #94a3b8;
+  --wl-text: #0f172a;
+  --wl-text-muted: #475569;
+  --wl-accent: #0369a1;
+  --wl-accent-fg: #ffffff;
+  --wl-badge-bg: #e0f2fe;
+  --wl-badge-text: #0c4a6e;
+  --wl-danger: #b91c1c;
+  --wl-success: #15803d;
+}
+
+html,
+body {
+  background-color: var(--wl-bg);
+  color: var(--wl-text);
+  font-family: var(--wl-font-ui);
+  font-size: var(--wl-font-size);
+}
+
+*:focus-visible {
+  outline: 2px solid var(--wl-accent);
+  outline-offset: 2px;
+}
