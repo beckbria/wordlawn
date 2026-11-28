@@ -1,0 +1,19 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "lookup",
+    srcs = ["lookup.go"],
+    importpath = "wordlawn/pkg/lookup",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//pkg/alphabet",
+        "//pkg/wld",
+    ],
+)
+
+go_test(
+    name = "lookup_test",
+    srcs = ["lookup_test.go"],
+    embed = [":lookup"],
+    deps = ["//pkg/wld"],
+)

@@ -1,0 +1,23 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "profile",
+    srcs = [
+        "config.go",
+        "migrate.go",
+    ],
+    importpath = "wordlawn/pkg/profile",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//:version",
+        "//internal/fsutil",
+        "//pkg/lookup",
+        "//pkg/syntax",
+    ],
+)
+
+go_test(
+    name = "profile_test",
+    srcs = ["profile_test.go"],
+    embed = [":profile"],
+)

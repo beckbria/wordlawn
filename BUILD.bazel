@@ -50,8 +50,20 @@ alias(
 )
 
 alias(
+    name = "wordlawn-cli",
+    actual = "//cmd/wordlawn-cli:wordlawn-cli",
+    visibility = ["//visibility:public"],
+)
+
+alias(
     name = "wordlawn-build-windows",
     actual = "//cmd/wordlawn-build:wordlawn-build-windows",
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "wordlawn-cli-windows",
+    actual = "//cmd/wordlawn-cli:wordlawn-cli-windows",
     visibility = ["//visibility:public"],
 )
 
@@ -59,6 +71,7 @@ filegroup(
     name = "linux",
     srcs = [
         ":wordlawn-build",
+        ":wordlawn-cli",
     ],
     visibility = ["//visibility:public"],
 )
@@ -67,6 +80,7 @@ filegroup(
     name = "windows",
     srcs = [
         ":wordlawn-build-windows",
+        ":wordlawn-cli-windows",
     ],
     visibility = ["//visibility:public"],
 )

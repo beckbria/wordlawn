@@ -1,0 +1,40 @@
+load("@rules_go//go:def.bzl", "go_binary", "go_cross_binary", "go_library", "go_test")
+
+go_library(
+    name = "wordlawn-cli_lib",
+    srcs = ["main.go"],
+    importpath = "wordlawn/cmd/wordlawn-cli",
+    visibility = ["//visibility:private"],
+    deps = [
+        "//:version",
+        "//internal/fsutil",
+        "//pkg/alphabet",
+        "//pkg/lookup",
+        "//pkg/profile",
+        "//pkg/search",
+        "//pkg/wld",
+    ],
+)
+
+go_binary(
+    name = "wordlawn-cli",
+    embed = [":wordlawn-cli_lib"],
+    visibility = ["//visibility:public"],
+)
+
+go_cross_binary(
+    name = "wordlawn-cli-windows",
+    platform = "//:windows_amd64",
+    target = ":wordlawn-cli",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "wordlawn-cli_test",
+    srcs = ["cli_test.go"],
+    embed = [":wordlawn-cli_lib"],
+    deps = [
+        "//pkg/search",
+        "//pkg/wld",
+    ],
+)
