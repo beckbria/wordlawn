@@ -101,9 +101,11 @@ type Engine struct {
 	multiSlotExec func(ctx context.Context, rq *syntax.ResolvedQuery, req Request, yield func(ResultTuple) bool, scanned *uint64) (string, error)
 }
 
+var defaultMultiSlotExec func(ctx context.Context, rq *syntax.ResolvedQuery, req Request, yield func(ResultTuple) bool, scanned *uint64) (string, error)
+
 // NewEngine creates a stateless search Engine.
 func NewEngine() *Engine {
-	return &Engine{}
+	return &Engine{multiSlotExec: defaultMultiSlotExec}
 }
 
 const (

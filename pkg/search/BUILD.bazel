@@ -3,6 +3,8 @@ load("@rules_go//go:def.bzl", "go_library", "go_test")
 go_library(
     name = "search",
     srcs = [
+        "constraints.go",
+        "join.go",
         "phrase.go",
         "single.go",
         "types.go",
@@ -12,6 +14,7 @@ go_library(
     deps = [
         "//pkg/alphabet",
         "//pkg/match",
+        "//pkg/plan",
         "//pkg/syntax",
         "//pkg/wld",
     ],
@@ -19,7 +22,10 @@ go_library(
 
 go_test(
     name = "search_test",
-    srcs = ["single_test.go"],
+    srcs = [
+        "join_test.go",
+        "single_test.go",
+    ],
     embed = [":search"],
     deps = ["//pkg/wld"],
 )

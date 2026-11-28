@@ -1,0 +1,19 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "plan",
+    srcs = ["planner.go"],
+    importpath = "wordlawn/pkg/plan",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//pkg/alphabet",
+        "//pkg/syntax",
+    ],
+)
+
+go_test(
+    name = "plan_test",
+    srcs = ["planner_test.go"],
+    embed = [":plan"],
+    deps = ["//pkg/syntax"],
+)
