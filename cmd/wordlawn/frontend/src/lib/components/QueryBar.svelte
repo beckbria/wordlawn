@@ -27,6 +27,7 @@
     onSearch: () => void;
     onCancel: () => void;
     onOpenCheatsheet: () => void;
+    onOpenAbout?: () => void;
   }
 
   let {
@@ -54,7 +55,8 @@
     onTogglePlan,
     onSearch,
     onCancel,
-    onOpenCheatsheet
+    onOpenCheatsheet,
+    onOpenAbout
   }: Props = $props();
 
   const categories = [
@@ -74,6 +76,24 @@
 
 <header class="border-b px-3 py-2" style="background: var(--wl-surface); border-color: var(--wl-border-subtle);">
   <div class="flex flex-wrap items-center gap-2">
+    <button
+      type="button"
+      onclick={() => onOpenAbout?.()}
+      data-testid="app-brand-btn"
+      title="About Wordlawn"
+      aria-label="About Wordlawn"
+      class="mr-1 flex cursor-pointer items-center gap-2 rounded-md px-1.5 py-0.5 text-left transition select-none hover:opacity-85"
+      style="color: var(--wl-text);"
+    >
+      <img
+        src="/icon.png"
+        alt="Wordlawn logo"
+        data-testid="app-logo"
+        class="h-7 w-7 object-contain"
+      />
+      <span class="text-sm font-semibold tracking-wide">Wordlawn</span>
+    </button>
+
     <div class="inline-flex rounded border p-0.5 text-xs" style="border-color: var(--wl-border);" role="group" aria-label="Search mode">
       <button
         type="button"

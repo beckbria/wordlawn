@@ -199,6 +199,7 @@
     onSearch={() => void searchStore.startSearch(profileStore.config.atMacro, profileStore.config.hashMacro)}
     onCancel={() => void searchStore.cancel()}
     onOpenCheatsheet={() => (openModal = 'cheatsheet')}
+    onOpenAbout={() => (openModal = 'about')}
   />
 
   <div class="flex min-h-0 flex-1 overflow-hidden">

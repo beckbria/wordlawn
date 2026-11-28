@@ -135,4 +135,19 @@ describe('App workspace integration', () => {
     const input = getByLabelText('Query pattern') as HTMLInputElement;
     expect(input.value).toBe('X, upX');
   });
+
+  it('displays the Wordlawn logo in the header and opens the About dialog with the icon', async () => {
+    const { getByTestId, getByRole, queryByRole } = render(App);
+
+    const logo = getByTestId('app-logo');
+    expect(logo.getAttribute('src')).toBe('/icon.png');
+
+    await fireEvent.click(getByTestId('app-brand-btn'));
+    const dialog = getByRole('dialog');
+    expect(dialog).toHaveAttribute('aria-modal', 'true');
+    expect(getByTestId('about-icon').getAttribute('src')).toBe('/icon.png');
+
+    await fireEvent.keyDown(window, { key: 'Escape' });
+    expect(queryByRole('dialog')).not.toBeInTheDocument();
+  });
 });
