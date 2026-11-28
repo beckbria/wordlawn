@@ -120,4 +120,19 @@ describe('App workspace integration', () => {
       expect(getByText(/1 matches/)).toBeInTheDocument();
     });
   });
+
+  it('opens accessible syntax modal with F1 and loads example into query bar', async () => {
+    const { getByRole, getAllByText, getByLabelText, queryByRole } = render(App);
+
+    await fireEvent.keyDown(window, { key: 'F1' });
+    const dialog = getByRole('dialog');
+    expect(dialog).toHaveAttribute('aria-modal', 'true');
+
+    const tryButtons = getAllByText('Try');
+    await fireEvent.click(tryButtons[0]);
+
+    expect(queryByRole('dialog')).not.toBeInTheDocument();
+    const input = getByLabelText('Query pattern') as HTMLInputElement;
+    expect(input.value).toBe('X, upX');
+  });
 });

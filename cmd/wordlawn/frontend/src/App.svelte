@@ -10,6 +10,11 @@
   import DictionarySidebar from './lib/components/DictionarySidebar.svelte';
   import VirtualResultPane from './lib/components/VirtualResultPane.svelte';
   import DefinitionPane from './lib/components/DefinitionPane.svelte';
+  import SettingsModal from './lib/components/SettingsModal.svelte';
+  import DictBuilderModal from './lib/components/DictBuilderModal.svelte';
+  import SyntaxReferenceModal from './lib/components/SyntaxReferenceModal.svelte';
+  import WordListModal from './lib/components/WordListModal.svelte';
+  import AboutModal from './lib/components/AboutModal.svelte';
   import type { DictionaryInfo, LayoutMode } from './lib/types';
 
   const profileStore = createProfileStore();
@@ -21,6 +26,7 @@
   let showSidebar = $state<boolean>(true);
   let showDefs = $state<boolean>(true);
   let showPlan = $state<boolean>(false);
+  let buildProgress = $state<string>('');
 
   let openModal = $state<'settings' | 'builder' | 'cheatsheet' | 'about' | 'wordlist' | null>(null);
   let wordListDict = $state<DictionaryInfo | null>(null);
@@ -45,6 +51,7 @@
       backend.onEvent('search:error', (ev) => searchStore.handleError(ev)),
       backend.onEvent('search:cancelled', (ev) => searchStore.handleCancelled(ev)),
       backend.onEvent('dicts:updated', (list) => dictStore.setFromEvent(list)),
+      backend.onEvent('build:progress', (msg) => { buildProgress = msg; }),
       backend.onEvent('ui:open-settings', () => { openModal = 'settings'; }),
       backend.onEvent('ui:open-font-settings', () => { openModal = 'settings'; }),
       backend.onEvent('ui:open-about', () => { openModal = 'about'; }),
@@ -299,3 +306,32 @@
     </div>
   </div>
 </div>
+
+{#if openModal === 'settings'}
+  <SettingsModal
+    config={profileStore.config}
+    error={profileStore.error}
+    onSave={(patch) => profileStore.update(patch)}
+    onReset={() => profileStore.reset(false)}
+    onClose={() => (openModal = null)}
+  />
+{:else if openModal === 'builder'}
+  <DictBuilderModal progress={buildProgress} onClose={() => (openModal = null)} />
+{:else if openModal === 'cheatsheet'}
+  <SyntaxReferenceModal
+    onUseExample={(q) => {
+      searchStore.query = q;
+      scheduleValidate();
+      queryInputEl?.focus();
+    }}
+    onClose={() => (openModal = null)}
+  />
+{:else if openModal === 'wordlist' && wordListDict}
+  <WordListModal
+    dict={wordListDict}
+    onSelectWord={handleSelectWord}
+    onClose={() => (openModal = null)}
+  />
+{:else if openModal === 'about'}
+  <AboutModal onClose={() => (openModal = null)} />
+{/if}
