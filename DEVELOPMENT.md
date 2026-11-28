@@ -18,6 +18,9 @@ bazel build //:windows
 
 # Package distribution archives and Windows NSIS installer
 bazel build //:linux-release //:windows-release-zip //:windows-release
+
+# Or build and copy all versioned release artifacts into ./release/
+./generate_release.sh
 ```
 
 ## Standalone Go & Server Mode Builds
