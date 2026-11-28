@@ -31,6 +31,7 @@ platform(
         "@platforms//os:linux",
         "@platforms//cpu:x86_64",
     ],
+    visibility = ["//visibility:public"],
 )
 
 platform(
@@ -39,4 +40,33 @@ platform(
         "@platforms//os:windows",
         "@platforms//cpu:x86_64",
     ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "wordlawn-build",
+    actual = "//cmd/wordlawn-build:wordlawn-build",
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "wordlawn-build-windows",
+    actual = "//cmd/wordlawn-build:wordlawn-build-windows",
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "linux",
+    srcs = [
+        ":wordlawn-build",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "windows",
+    srcs = [
+        ":wordlawn-build-windows",
+    ],
+    visibility = ["//visibility:public"],
 )

@@ -1,0 +1,32 @@
+load("@rules_go//go:def.bzl", "go_binary", "go_cross_binary", "go_library", "go_test")
+
+go_library(
+    name = "wordlawn-build_lib",
+    srcs = ["main.go"],
+    importpath = "wordlawn/cmd/wordlawn-build",
+    visibility = ["//visibility:private"],
+    deps = [
+        "//:version",
+        "//internal/fsutil",
+        "//pkg/wld",
+    ],
+)
+
+go_binary(
+    name = "wordlawn-build",
+    embed = [":wordlawn-build_lib"],
+    visibility = ["//visibility:public"],
+)
+
+go_cross_binary(
+    name = "wordlawn-build-windows",
+    platform = "//:windows_amd64",
+    target = ":wordlawn-build",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "wordlawn-build_test",
+    srcs = ["main_test.go"],
+    embed = [":wordlawn-build_lib"],
+)
