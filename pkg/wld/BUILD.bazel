@@ -3,7 +3,10 @@ load("@rules_go//go:def.bzl", "go_library", "go_test")
 go_library(
     name = "wld",
     srcs = [
+        "bitslice.go",
         "builder.go",
+        "csr.go",
+        "dafsa.go",
         "defs.go",
         "format.go",
         "reader.go",
@@ -19,7 +22,10 @@ go_library(
 
 go_test(
     name = "wld_test",
-    srcs = ["wld_test.go"],
+    srcs = [
+        "indexes_test.go",
+        "wld_test.go",
+    ],
     embed = [":wld"],
     deps = ["//pkg/alphabet"],
 )
