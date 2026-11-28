@@ -1,0 +1,42 @@
+load("@gazelle//:def.bzl", "gazelle")
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+# gazelle:ignore
+# gazelle:prefix wordlawn
+# gazelle:build_file_name BUILD.bazel
+gazelle(name = "gazelle")
+
+exports_files([
+    "VERSION",
+])
+
+go_library(
+    name = "version",
+    srcs = ["version.go"],
+    embedsrcs = ["VERSION"],
+    importpath = "wordlawn",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "version_test",
+    srcs = ["version_test.go"],
+    data = ["VERSION"],
+    embed = [":version"],
+)
+
+platform(
+    name = "linux_amd64",
+    constraint_values = [
+        "@platforms//os:linux",
+        "@platforms//cpu:x86_64",
+    ],
+)
+
+platform(
+    name = "windows_amd64",
+    constraint_values = [
+        "@platforms//os:windows",
+        "@platforms//cpu:x86_64",
+    ],
+)

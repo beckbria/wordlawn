@@ -1,0 +1,13 @@
+dictionaries/private/*
+!dictionaries/private/README.md
+/wordlawn
+/wordlawn-cli
+/wordlawn-build
+/*.exe
+/*.tar.gz
+/*.zip
+cmd/wordlawn/frontend/node_modules/
+cmd/wordlawn/frontend/dist/
+cmd/wordlawn/rsrc_windows_*.syso
+/bazel-*
+release/

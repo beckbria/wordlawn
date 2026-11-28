@@ -1,0 +1,19 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "mmap",
+    srcs = [
+        "mmap.go",
+        "mmap_other.go",
+        "mmap_unix.go",
+        "mmap_windows.go",
+    ],
+    importpath = "wordlawn/internal/mmap",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "mmap_test",
+    srcs = ["mmap_test.go"],
+    embed = [":mmap"],
+)

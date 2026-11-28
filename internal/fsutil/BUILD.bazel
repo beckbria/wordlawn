@@ -1,0 +1,14 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "fsutil",
+    srcs = ["fsutil.go"],
+    importpath = "wordlawn/internal/fsutil",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "fsutil_test",
+    srcs = ["fsutil_test.go"],
+    embed = [":fsutil"],
+)
