@@ -1,0 +1,25 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "search",
+    srcs = [
+        "phrase.go",
+        "single.go",
+        "types.go",
+    ],
+    importpath = "wordlawn/pkg/search",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//pkg/alphabet",
+        "//pkg/match",
+        "//pkg/syntax",
+        "//pkg/wld",
+    ],
+)
+
+go_test(
+    name = "search_test",
+    srcs = ["single_test.go"],
+    embed = [":search"],
+    deps = ["//pkg/wld"],
+)
