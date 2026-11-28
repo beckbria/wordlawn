@@ -1,0 +1,20 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+exports_files(
+    [
+        "appicon.png",
+        "linux/wordlawn.desktop",
+        "windows/info.json",
+        "windows/installer.nsi",
+        "windows/wordlawn.exe.manifest",
+    ],
+    visibility = ["//:__subpackages__"],
+)
+
+go_library(
+    name = "build",
+    srcs = ["assets.go"],
+    embedsrcs = ["appicon.png"],
+    importpath = "wordlawn/build",
+    visibility = ["//:__subpackages__"],
+)

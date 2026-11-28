@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Wordlawn
+GenericName=Relational Wordplay & Dictionary Search
+Comment=High-speed relational wordplay, crossword, anagram, and multi-word dictionary search
+Exec=wordlawn
+Icon=wordlawn
+Terminal=false
+Categories=Utility;Education;
+Keywords=crossword;anagram;dictionary;wordplay;puzzlehunt;pattern;
+StartupWMClass=wordlawn

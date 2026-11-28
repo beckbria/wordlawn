@@ -1,0 +1,15 @@
+{
+  "fixed": {
+    "file_version": ""
+  },
+  "info": {
+    "0000": {
+      "ProductName": "Wordlawn",
+      "FileDescription": "High-speed relational wordplay, crossword, anagram, and multi-word dictionary search",
+      "InternalName": "wordlawn",
+      "OriginalFilename": "wordlawn.exe",
+      "FileVersion": "",
+      "ProductVersion": ""
+    }
+  }
+}

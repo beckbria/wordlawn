@@ -1,5 +1,6 @@
 load("@gazelle//:def.bzl", "gazelle")
 load("@rules_go//go:def.bzl", "go_library", "go_test")
+load(":release.bzl", "release_archive", "windows_installer")
 
 # gazelle:ignore
 # gazelle:prefix wordlawn
@@ -44,6 +45,12 @@ platform(
 )
 
 alias(
+    name = "wordlawn",
+    actual = "//cmd/wordlawn:wordlawn",
+    visibility = ["//visibility:public"],
+)
+
+alias(
     name = "wordlawn-build",
     actual = "//cmd/wordlawn-build:wordlawn-build",
     visibility = ["//visibility:public"],
@@ -52,6 +59,12 @@ alias(
 alias(
     name = "wordlawn-cli",
     actual = "//cmd/wordlawn-cli:wordlawn-cli",
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "wordlawn-windows",
+    actual = "//cmd/wordlawn:wordlawn-windows",
     visibility = ["//visibility:public"],
 )
 
@@ -68,11 +81,45 @@ alias(
 )
 
 filegroup(
+    name = "dictionaries",
+    srcs = glob(
+        ["dictionaries/**"],
+        exclude = [
+            "**/.*",
+            "dictionaries/private/**",
+        ],
+        allow_empty = True,
+    ),
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "private_dictionaries",
+    srcs = glob(
+        ["dictionaries/private/**"],
+        exclude = [
+            "**/.*",
+            "**/README.md",
+        ],
+        allow_empty = True,
+    ),
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
     name = "linux",
-    srcs = [
-        ":wordlawn-build",
-        ":wordlawn-cli",
-    ],
+    srcs = select({
+        "@platforms//os:linux": [
+            ":wordlawn",
+            ":wordlawn-build",
+            ":wordlawn-cli",
+        ],
+        "//conditions:default": [
+            "//cmd/wordlawn:wordlawn_linux_bin",
+            "//cmd/wordlawn-build:wordlawn-build_linux_bin",
+            "//cmd/wordlawn-cli:wordlawn-cli_linux_bin",
+        ],
+    }),
     visibility = ["//visibility:public"],
 )
 
@@ -81,6 +128,42 @@ filegroup(
     srcs = [
         ":wordlawn-build-windows",
         ":wordlawn-cli-windows",
+        ":wordlawn-windows",
     ],
+    visibility = ["//visibility:public"],
+)
+
+release_archive(
+    name = "linux-release",
+    out = "linux-release.tar.gz",
+    binaries = [":linux"],
+    dictionaries = [":dictionaries"],
+    extra_files = {
+        "//build:appicon.png": "wordlawn.png",
+        "//build:linux/wordlawn.desktop": "wordlawn.desktop",
+    },
+    format = "tar.gz",
+    private_dictionaries = [":private_dictionaries"],
+    visibility = ["//visibility:public"],
+)
+
+windows_installer(
+    name = "windows-release",
+    out = "wordlawn-setup.exe",
+    binaries = [":windows"],
+    dictionaries = [":dictionaries"],
+    icon = "//build:appicon.png",
+    private_dictionaries = [":private_dictionaries"],
+    script = "//build:windows/installer.nsi",
+    visibility = ["//visibility:public"],
+)
+
+release_archive(
+    name = "windows-release-zip",
+    out = "windows-release.zip",
+    binaries = [":windows"],
+    dictionaries = [":dictionaries"],
+    format = "zip",
+    private_dictionaries = [":private_dictionaries"],
     visibility = ["//visibility:public"],
 )

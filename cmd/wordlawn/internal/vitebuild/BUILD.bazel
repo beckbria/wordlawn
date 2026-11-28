@@ -1,0 +1,15 @@
+load("@rules_go//go:def.bzl", "go_binary", "go_library")
+
+go_library(
+    name = "vitebuild_lib",
+    srcs = ["main.go"],
+    importpath = "wordlawn/cmd/wordlawn/internal/vitebuild",
+    visibility = ["//visibility:private"],
+    deps = ["//:version"],
+)
+
+go_binary(
+    name = "vitebuild",
+    embed = [":vitebuild_lib"],
+    visibility = ["//cmd/wordlawn:__subpackages__"],
+)

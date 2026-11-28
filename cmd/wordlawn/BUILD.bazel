@@ -1,0 +1,103 @@
+load("@rules_go//go:def.bzl", "go_binary", "go_library", "go_test")
+load(":frontend.bzl", "frontend_dist")
+load(":winrsrc.bzl", "windows_syso")
+
+frontend_dist(
+    name = "frontend_dist",
+    srcs = glob([
+        "frontend/index.html",
+        "frontend/package.json",
+        "frontend/package-lock.json",
+        "frontend/svelte.config.js",
+        "frontend/tsconfig.json",
+        "frontend/vite.config.ts",
+        "frontend/public/**",
+        "frontend/src/**",
+    ]),
+)
+
+windows_syso(
+    name = "wordlawn_rsrc_windows_amd64",
+    arch = "amd64",
+    icon = "//build:appicon.png",
+    info = "//build:windows/info.json",
+    manifest = "//build:windows/wordlawn.exe.manifest",
+    out = "rsrc_windows_amd64.syso",
+)
+
+go_library(
+    name = "wordlawn_lib",
+    srcs = [
+        "main.go",
+        "mode_default.go",
+        "mode_server.go",
+        "open_dir_unix.go",
+        "open_dir_windows.go",
+    ] + select({
+        "@rules_go//go/platform:windows_amd64": [":wordlawn_rsrc_windows_amd64"],
+        "//conditions:default": [],
+    }),  # keep
+    embedsrcs = [":frontend_dist"],  # keep
+    importpath = "wordlawn/cmd/wordlawn",
+    visibility = ["//visibility:private"],
+    deps = [
+        "//build",
+        "//cmd/wordlawn/app",
+        "@com_github_wailsapp_wails_v3//pkg/application",
+    ],
+)
+
+go_binary(
+    name = "wordlawn",
+    embed = [":wordlawn_lib"],
+    gc_linkopts = select({
+        "@rules_go//go/platform:windows": ["-H=windowsgui"],
+        "//conditions:default": [],
+    }),  # keep
+    visibility = ["//visibility:public"],
+)
+
+go_binary(
+    name = "wordlawn_linux_bin",
+    out = "wordlawn",
+    embed = [":wordlawn_lib"],
+    goarch = "amd64",
+    goos = "linux",
+    pure = "on",
+    tags = ["manual"],
+    visibility = ["//visibility:public"],
+)
+
+go_binary(
+    name = "wordlawn_windows_bin",
+    embed = [":wordlawn_lib"],
+    gc_linkopts = ["-H=windowsgui"],  # keep
+    goarch = "amd64",
+    goos = "windows",
+    pure = "on",
+    tags = ["manual"],
+    visibility = ["//visibility:private"],
+)
+
+genrule(
+    name = "wordlawn-windows",
+    srcs = [":wordlawn_windows_bin"],
+    outs = ["wordlawn.exe"],
+    cmd = "cp $< $@",
+    cmd_ps = "Copy-Item -LiteralPath '$<' -Destination '$@' -Force",
+    executable = True,
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "wordlawn_test",
+    srcs = ["main_test.go"],
+    data = ["frontend/src/lib/bindings.ts"],
+    embed = [":wordlawn_lib"],
+    deps = [
+        "//:version",
+        "//build",
+        "//cmd/wordlawn/app",
+        "@com_github_wailsapp_wails_v3//pkg/application",
+    ],
+)

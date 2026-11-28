@@ -1,0 +1,24 @@
+load("@rules_go//go:def.bzl", "go_binary", "go_library", "go_test")
+
+go_library(
+    name = "releasepkg_lib",
+    srcs = ["main.go"],
+    importpath = "wordlawn/internal/releasepkg",
+    visibility = ["//visibility:private"],
+    deps = [
+        "//internal/buildutil",
+        "//internal/fsutil",
+    ],
+)
+
+go_binary(
+    name = "releasepkg",
+    embed = [":releasepkg_lib"],
+    visibility = ["//:__subpackages__"],
+)
+
+go_test(
+    name = "releasepkg_test",
+    srcs = ["main_test.go"],
+    embed = [":releasepkg_lib"],
+)

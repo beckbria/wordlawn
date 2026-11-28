@@ -1,4 +1,4 @@
-load("@rules_go//go:def.bzl", "go_binary", "go_cross_binary", "go_library", "go_test")
+load("@rules_go//go:def.bzl", "go_binary", "go_library", "go_test")
 
 go_library(
     name = "wordlawn-build_lib",
@@ -18,10 +18,34 @@ go_binary(
     visibility = ["//visibility:public"],
 )
 
-go_cross_binary(
+go_binary(
+    name = "wordlawn-build_linux_bin",
+    out = "wordlawn-build",
+    embed = [":wordlawn-build_lib"],
+    goarch = "amd64",
+    goos = "linux",
+    pure = "on",
+    tags = ["manual"],
+    visibility = ["//visibility:public"],
+)
+
+go_binary(
+    name = "wordlawn-build_windows_bin",
+    embed = [":wordlawn-build_lib"],
+    goarch = "amd64",
+    goos = "windows",
+    pure = "on",
+    tags = ["manual"],
+    visibility = ["//visibility:private"],
+)
+
+genrule(
     name = "wordlawn-build-windows",
-    platform = "//:windows_amd64",
-    target = ":wordlawn-build",
+    srcs = [":wordlawn-build_windows_bin"],
+    outs = ["wordlawn-build.exe"],
+    cmd = "cp $< $@",
+    cmd_ps = "Copy-Item -LiteralPath '$<' -Destination '$@' -Force",
+    executable = True,
     visibility = ["//visibility:public"],
 )
 

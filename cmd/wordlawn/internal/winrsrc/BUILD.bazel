@@ -1,0 +1,21 @@
+load("@rules_go//go:def.bzl", "go_binary", "go_library")
+
+go_library(
+    name = "winrsrc_lib",
+    srcs = ["main.go"],
+    importpath = "wordlawn/cmd/wordlawn/internal/winrsrc",
+    visibility = ["//visibility:private"],
+    deps = [
+        "//:version",
+        "//internal/buildutil",
+        "//internal/fsutil",
+        "@com_github_tc_hib_winres//:winres",
+        "@com_github_tc_hib_winres//version",
+    ],
+)
+
+go_binary(
+    name = "winrsrc",
+    embed = [":winrsrc_lib"],
+    visibility = ["//cmd/wordlawn:__subpackages__"],
+)
