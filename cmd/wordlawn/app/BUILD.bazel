@@ -1,0 +1,36 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "app",
+    srcs = [
+        "dict_service.go",
+        "events.go",
+        "lookup_service.go",
+        "profile_service.go",
+        "search_service.go",
+        "state.go",
+        "tools_service.go",
+    ],
+    importpath = "wordlawn/cmd/wordlawn/app",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//internal/fsutil",
+        "//pkg/alphabet",
+        "//pkg/lookup",
+        "//pkg/profile",
+        "//pkg/search",
+        "//pkg/syntax",
+        "//pkg/wld",
+    ],
+)
+
+go_test(
+    name = "app_test",
+    srcs = ["services_test.go"],
+    embed = [":app"],
+    deps = [
+        "//pkg/lookup",
+        "//pkg/profile",
+        "//pkg/wld",
+    ],
+)
