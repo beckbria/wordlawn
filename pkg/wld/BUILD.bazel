@@ -1,0 +1,25 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "wld",
+    srcs = [
+        "builder.go",
+        "defs.go",
+        "format.go",
+        "reader.go",
+    ],
+    importpath = "wordlawn/pkg/wld",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//internal/fsutil",
+        "//internal/mmap",
+        "//pkg/alphabet",
+    ],
+)
+
+go_test(
+    name = "wld_test",
+    srcs = ["wld_test.go"],
+    embed = [":wld"],
+    deps = ["//pkg/alphabet"],
+)

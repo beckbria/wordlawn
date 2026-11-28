@@ -1,0 +1,14 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "alphabet",
+    srcs = ["alphabet.go"],
+    importpath = "wordlawn/pkg/alphabet",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "alphabet_test",
+    srcs = ["alphabet_test.go"],
+    embed = [":alphabet"],
+)
